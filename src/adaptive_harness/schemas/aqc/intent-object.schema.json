@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/intent-object.schema.json",
+  "title": "IntentObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "intent_id": {
+      "type": "string",
+      "pattern": "^int-[0-9]{3,}$"
+    },
+    "query_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+    },
+    "category": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/category"
+    },
+    "verb": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string"
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/requirement_id"
+      },
+      "minItems": 1
+    },
+    "provenance": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/id_list_prov"
+    }
+  },
+  "required": [
+    "schema_version",
+    "intent_id",
+    "query_id",
+    "category",
+    "verb",
+    "target",
+    "requirement_ids",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/capability-requirement.schema.json",
+  "title": "CapabilityRequirementObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^cap-[0-9]{3,}$"
+    },
+    "task_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+    },
+    "capability": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "enum": [
+        "required",
+        "preferred"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "capability_id",
+    "task_id",
+    "capability",
+    "level",
+    "rationale"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/context-object.schema.json",
+  "title": "ContextObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "context_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/context_id"
+    },
+    "query_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+    },
+    "kind": {
+      "enum": [
+        "background",
+        "reference",
+        "quarantined"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trust": {
+      "const": "untrusted"
+    },
+    "entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "terms": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/terms"
+    },
+    "token_estimate": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provenance": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/id_list_prov"
+    }
+  },
+  "required": [
+    "schema_version",
+    "context_id",
+    "query_id",
+    "kind",
+    "text",
+    "trust",
+    "entity_ids",
+    "terms",
+    "token_estimate",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

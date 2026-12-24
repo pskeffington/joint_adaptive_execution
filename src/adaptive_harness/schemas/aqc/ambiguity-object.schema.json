@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/ambiguity-object.schema.json",
+  "title": "AmbiguityObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "ambiguity_id": {
+      "type": "string",
+      "pattern": "^amb-[0-9]{3,}$"
+    },
+    "kind": {
+      "enum": [
+        "vague_term",
+        "unresolved_referent",
+        "contradiction",
+        "injection_suspected",
+        "embedded_command",
+        "credential_redacted",
+        "no_actionable_requirement"
+      ]
+    },
+    "text": {
+      "type": "string"
+    },
+    "subject_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resolution": {
+      "enum": [
+        "unresolved",
+        "quarantined",
+        "assumed"
+      ]
+    },
+    "assumption": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "ambiguity_id",
+    "kind",
+    "text",
+    "subject_ids",
+    "resolution",
+    "assumption"
+  ],
+  "additionalProperties": false
+}
