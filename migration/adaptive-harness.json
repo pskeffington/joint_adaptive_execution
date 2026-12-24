@@ -252,6 +252,36 @@
       "source": "src/adaptive_harness/telemetry.py",
       "destination": "src/adaptive_harness/telemetry.py",
       "blob": "140d60b5a2d7443425347a507a50fbaed292fbcf"
+    },
+    {
+      "source": "src/adaptive_harness/adapters.py",
+      "destination": "src/adaptive_harness/adapters.py",
+      "blob": "951c4ecfde53e736195d49ff1f0b9693539a5d6c"
+    },
+    {
+      "source": "src/adaptive_harness/api.py",
+      "destination": "src/adaptive_harness/api.py",
+      "blob": "fe63d440ed2b388673bb5ee2cbeb43d62cca08ab"
+    },
+    {
+      "source": "src/adaptive_harness/aqc.py",
+      "destination": "src/adaptive_harness/aqc.py",
+      "blob": "87d98e147e1400a1d2b753fe01b3cd0710dee9e4"
+    },
+    {
+      "source": "src/adaptive_harness/mcp.py",
+      "destination": "src/adaptive_harness/mcp.py",
+      "blob": "71c3da34be276cbb2fac3f52737aa936793a13bb"
+    },
+    {
+      "source": "src/adaptive_harness/openapi.py",
+      "destination": "src/adaptive_harness/openapi.py",
+      "blob": "8a3e7e134bd7866507af49dfa5f5fe79ad40dc85"
+    },
+    {
+      "source": "src/adaptive_harness/tools.py",
+      "destination": "src/adaptive_harness/tools.py",
+      "blob": "cbc49f75a460a954c1ed250d3438981173a87b34"
     }
   ]
 }
