@@ -162,6 +162,36 @@
       "source": "src/adaptive_harness/schemas/harness-config.schema.json",
       "destination": "src/adaptive_harness/schemas/harness-config.schema.json",
       "blob": "2a0c176aa033c8cbea5112bae9a0d94d770e1fb9"
+    },
+    {
+      "source": "src/adaptive_harness/learner.py",
+      "destination": "src/adaptive_harness/learner.py",
+      "blob": "266e3def6c6e90aa0bcf738b1cff06a7199d9ef5"
+    },
+    {
+      "source": "src/adaptive_harness/features.py",
+      "destination": "src/adaptive_harness/features.py",
+      "blob": "0f409a4749cf9ef162bb626db52596a4f4853c02"
+    },
+    {
+      "source": "src/adaptive_harness/policy.py",
+      "destination": "src/adaptive_harness/policy.py",
+      "blob": "69f0cf61aedaeafc7b4f3c2866125aa5df42902a"
+    },
+    {
+      "source": "src/adaptive_harness/drift.py",
+      "destination": "src/adaptive_harness/drift.py",
+      "blob": "ffe0e1d5a7f3d8688662287a8db39b4a5dc4355e"
+    },
+    {
+      "source": "src/adaptive_harness/controller.py",
+      "destination": "src/adaptive_harness/controller.py",
+      "blob": "90615c1499af7c1641cd12e8a94e3deb68450350"
+    },
+    {
+      "source": "src/adaptive_harness/monitors.py",
+      "destination": "src/adaptive_harness/monitors.py",
+      "blob": "02582e79233b17c09ae7c9d59e2c42eacaabd45d"
     }
   ]
 }
