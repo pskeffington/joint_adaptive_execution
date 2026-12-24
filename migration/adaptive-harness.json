@@ -352,6 +352,36 @@
       "source": "src/adaptive_harness/text.py",
       "destination": "src/adaptive_harness/text.py",
       "blob": "10f836c08573026808f6a205b49e8da4c37c1469"
+    },
+    {
+      "source": "tests/__init__.py",
+      "destination": "tests/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "tests/support.py",
+      "destination": "tests/support.py",
+      "blob": "568889a46a4fa802fc47e07cdc99c2be45049537"
+    },
+    {
+      "source": "tests/unit/__init__.py",
+      "destination": "tests/unit/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "tests/unit/test_contracts.py",
+      "destination": "tests/unit/test_contracts.py",
+      "blob": "0ffcbba8860aff59826e5248371e75604108546d"
+    },
+    {
+      "source": "tests/unit/test_learning.py",
+      "destination": "tests/unit/test_learning.py",
+      "blob": "9520e6b94c5125561accbf12e22d661c59876d4a"
+    },
+    {
+      "source": "tests/fixtures/mcp_server.py",
+      "destination": "tests/fixtures/mcp_server.py",
+      "blob": "e5709d4bd706dd29e288802a599258aaa45f560a"
     }
   ]
 }
