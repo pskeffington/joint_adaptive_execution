@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/feedback-request.schema.json",
+  "title": "FeedbackRequest",
+  "type": "object",
+  "required": ["experience_id", "source", "value"],
+  "additionalProperties": false,
+  "properties": {
+    "experience_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "source": {"type": "string", "pattern": "^[a-z0-9._-]{1,64}$"},
+    "source_token": {"type": "string", "maxLength": 512},
+    "value": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

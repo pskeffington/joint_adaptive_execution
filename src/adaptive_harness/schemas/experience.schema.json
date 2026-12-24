@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/experience.schema.json",
+  "title": "ExperienceRecord",
+  "type": "object",
+  "required": [
+    "experience_id",
+    "created_at",
+    "task_id",
+    "task_signature",
+    "group_id",
+    "created_ts",
+    "stage",
+    "purpose",
+    "plan",
+    "workload_class",
+    "ordinal",
+    "policy_version",
+    "candidate_version",
+    "arm_id",
+    "arm_sha256",
+    "propensity",
+    "eligible",
+    "features",
+    "feature_version",
+    "quality_signal",
+    "quality",
+    "passed",
+    "first_passed",
+    "error_class",
+    "reward",
+    "quality_balance",
+    "metrics",
+    "trajectory",
+    "record_version",
+    "sentinel",
+    "sequence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "experience_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "task_signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "created_ts": {
+      "type": "number"
+    },
+    "stage": {
+      "enum": [
+        "offline",
+        "shadow",
+        "canary",
+        "production"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "offline",
+        "policy",
+        "protected",
+        "budget",
+        "exploration",
+        "canary",
+        "learn",
+        "qualify",
+        "examine",
+        "static",
+        "contained",
+        "sentinel",
+        "watch"
+      ]
+    },
+    "plan": {
+      "enum": [
+        "none",
+        "offline",
+        "learn",
+        "qualify",
+        "canary",
+        "examine",
+        "watch"
+      ]
+    },
+    "workload_class": {
+      "type": "string"
+    },
+    "ordinal": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "candidate_version": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "arm_id": {
+      "type": "string"
+    },
+    "arm_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "propensity": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "eligible": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "feature_version": {
+      "type": "string"
+    },
+    "quality_signal": {
+      "enum": [
+        "semantic",
+        "structural",
+        "none"
+      ]
+    },
+    "quality": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "first_passed": {
+      "type": "boolean"
+    },
+    "error_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reward": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_balance": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "metrics": {
+      "$ref": "#/$defs/metrics"
+    },
+    "trajectory": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/attempt"
+      }
+    },
+    "record_version": {
+      "const": 2
+    },
+    "sentinel": {
+      "type": "boolean"
+    },
+    "sequence": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "maxLength": 32
+      }
+    }
+  },
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "required": [
+        "tokens_in",
+        "tokens_out",
+        "latency_ms",
+        "cost_usd",
+        "tool_calls",
+        "memory_mib_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tokens_in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_mib_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "required": [
+        "arm_id",
+        "model",
+        "template",
+        "compression",
+        "trigger",
+        "passed",
+        "score",
+        "error_class",
+        "metrics",
+        "usage_basis",
+        "context",
+        "tools",
+        "prompt_sha256",
+        "output_sha256",
+        "reused",
+        "failure_class",
+        "arm_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "arm_id": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "compression": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "error_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "usage_basis": {
+          "enum": [
+            "provider",
+            "estimated",
+            "simulated"
+          ]
+        },
+        "context": {
+          "type": "object"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool_call"
+          }
+        },
+        "prompt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "output_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "reused": {
+          "type": "boolean"
+        },
+        "failure_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "arm_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "tool_call": {
+      "type": "object",
+      "required": [
+        "server",
+        "tool",
+        "capability",
+        "arguments_sha256",
+        "result_sha256",
+        "is_error",
+        "latency_ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "server": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool": {
+          "type": "string"
+        },
+        "capability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "arguments_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "is_error": {
+          "type": "boolean"
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

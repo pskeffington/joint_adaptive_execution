@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/task-request.schema.json",
+  "title": "TaskRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task": {
+      "type": "object"
+    },
+    "aqc": {
+      "type": "object",
+      "required": [
+        "package",
+        "task_id",
+        "authorization"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "package": {
+          "type": "object"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task-[0-9]{3,}$"
+        },
+        "inputs": {
+          "type": "object",
+          "maxProperties": 200,
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 190000
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "required": [
+            "reference",
+            "package_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:/-]{1,200}$"
+            },
+            "package_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "domain": {
+          "enum": [
+            "general",
+            "scientific",
+            "mathematical",
+            "biomedical",
+            "security"
+          ]
+        },
+        "criticality": {
+          "enum": [
+            "standard",
+            "critical"
+          ]
+        }
+      }
+    },
+    "timeout_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3600
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "required": [
+        "aqc"
+      ]
+    }
+  ]
+}

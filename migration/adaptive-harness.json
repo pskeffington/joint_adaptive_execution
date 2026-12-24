@@ -42,6 +42,36 @@
       "source": "src/adaptive_harness/schemas/policy.schema.json",
       "destination": "src/adaptive_harness/schemas/policy.schema.json",
       "blob": "93179128f93bbb87e84b4d3970e6188a8af828ec"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/candidate-request.schema.json",
+      "destination": "src/adaptive_harness/schemas/candidate-request.schema.json",
+      "blob": "f13e570640f80f93fa41352bcdaf9baaca4ba7db"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/feedback-request.schema.json",
+      "destination": "src/adaptive_harness/schemas/feedback-request.schema.json",
+      "blob": "6a17d89c09dcc77c54b184067ed8ab44c0b073b9"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/operator-request.schema.json",
+      "destination": "src/adaptive_harness/schemas/operator-request.schema.json",
+      "blob": "b410349a9973eb40126539636c0d1b065861a4be"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/rollback-request.schema.json",
+      "destination": "src/adaptive_harness/schemas/rollback-request.schema.json",
+      "blob": "a2dcda108a549245bc233af1ee355dfc1a2604a6"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/task-request.schema.json",
+      "destination": "src/adaptive_harness/schemas/task-request.schema.json",
+      "blob": "ee7e5a47efb35bf9f02abebac90f72d1c9b7cbd9"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/experience.schema.json",
+      "destination": "src/adaptive_harness/schemas/experience.schema.json",
+      "blob": "4e4645150472af9870c1d21761c48346566b1610"
     }
   ]
 }

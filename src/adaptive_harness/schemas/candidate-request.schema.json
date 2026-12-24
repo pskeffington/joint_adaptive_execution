@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/candidate-request.schema.json",
+  "title": "PolicyCandidateRequest",
+  "type": "object",
+  "required": [
+    "policy",
+    "reason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "policy": {
+      "type": "object"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  }
+}

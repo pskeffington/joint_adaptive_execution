@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/rollback-request.schema.json",
+  "title": "RollbackRequest",
+  "type": "object",
+  "required": ["reason"],
+  "additionalProperties": false,
+  "properties": {"reason": {"type": "string", "minLength": 1, "maxLength": 200}}
+}
