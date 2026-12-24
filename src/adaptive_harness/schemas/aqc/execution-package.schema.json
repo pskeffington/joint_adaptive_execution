@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/execution-package.schema.json",
+  "title": "ExecutionPackage",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "package_schema": {
+      "const": "aqc-execution-package/1.0.0"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^pkg-[0-9a-f]{16}$"
+    },
+    "state": {
+      "enum": [
+        "draft",
+        "validated",
+        "sealed",
+        "invalid"
+      ]
+    },
+    "query_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+    },
+    "query_sha256": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "compiler": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "atomic-query-compiler"
+        },
+        "version": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "optimization_profile": {
+          "type": "string"
+        },
+        "model_profile": {
+          "type": "string"
+        },
+        "semantic_provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "origin",
+        "optimization_profile",
+        "model_profile",
+        "semantic_provider"
+      ],
+      "additionalProperties": false
+    },
+    "ir": {
+      "type": "object",
+      "properties": {
+        "ir_version": {
+          "const": "aqc-ir/1.0.0"
+        },
+        "query": {
+          "$ref": "https://aqc.local/schemas/query-object.schema.json"
+        },
+        "intents": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/intent-object.schema.json"
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/entity-object.schema.json"
+          }
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/context-object.schema.json"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/requirement-object.schema.json"
+          },
+          "minItems": 1
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/constraint-object.schema.json"
+          }
+        },
+        "ambiguities": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/ambiguity-object.schema.json"
+          }
+        }
+      },
+      "required": [
+        "ir_version",
+        "query",
+        "intents",
+        "entities",
+        "contexts",
+        "requirements",
+        "constraints",
+        "ambiguities"
+      ],
+      "additionalProperties": false
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/atomic-task.schema.json"
+      },
+      "minItems": 1
+    },
+    "dependency_graph": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+          },
+          "uniqueItems": true
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "https://aqc.local/schemas/dependency-object.schema.json"
+          }
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "additionalProperties": false
+    },
+    "topological_order": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+      },
+      "uniqueItems": true
+    },
+    "parallel_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+        },
+        "minItems": 1
+      }
+    },
+    "compiled_prompts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/compiled-query.schema.json"
+      }
+    },
+    "capability_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/capability-requirement.schema.json"
+      }
+    },
+    "resource_estimates": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/resource-estimate.schema.json"
+      }
+    },
+    "validation": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/validation-record.schema.json"
+      }
+    },
+    "semantic_evaluation": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "evidence_class": {
+          "const": "heuristic_empirical"
+        },
+        "requirement_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "constraint_preservation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "atomicity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "context_relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "context_policy": {
+          "enum": [
+            "include_all",
+            "relevance_filtered"
+          ]
+        },
+        "ambiguity_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantined_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_matrix": {
+          "type": "array"
+        },
+        "constraint_matrix": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "method",
+        "evidence_class",
+        "requirement_coverage",
+        "constraint_preservation",
+        "atomicity",
+        "context_relevance",
+        "context_policy",
+        "ambiguity_count",
+        "quarantined_units",
+        "coverage_matrix",
+        "constraint_matrix"
+      ],
+      "additionalProperties": false
+    },
+    "optimization_records": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/optimization-record.schema.json"
+      }
+    },
+    "unresolved_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/provenance-record.schema.json"
+      }
+    },
+    "baseline_prompt": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "token_estimate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "const": "estimated"
+        }
+      },
+      "required": [
+        "text",
+        "token_estimate",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "task_contract": {
+          "const": "AtomicTaskContractV1"
+        },
+        "aegismesh_types_contract": {
+          "type": "string"
+        },
+        "workforce_graph_contract": {
+          "type": "string"
+        },
+        "core_submission_contract": {
+          "type": "string"
+        },
+        "ai_router_contract": {
+          "type": "string"
+        },
+        "mcp_protocol_version": {
+          "type": "string"
+        },
+        "provisional": {
+          "type": "boolean"
+        },
+        "authority": {
+          "const": "proposed_workload"
+        },
+        "requires_downstream_authorization": {
+          "const": true
+        }
+      },
+      "required": [
+        "task_contract",
+        "aegismesh_types_contract",
+        "workforce_graph_contract",
+        "core_submission_contract",
+        "ai_router_contract",
+        "mcp_protocol_version",
+        "provisional",
+        "authority",
+        "requires_downstream_authorization"
+      ],
+      "additionalProperties": false
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "canonicalization": {
+          "const": "RFC8785"
+        },
+        "hash_algorithm": {
+          "const": "SHA-256"
+        },
+        "hash_scope": {
+          "type": "string"
+        },
+        "package_sha256": {
+          "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+        }
+      },
+      "required": [
+        "canonicalization",
+        "hash_algorithm",
+        "hash_scope",
+        "package_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "package_schema",
+    "package_id",
+    "state",
+    "query_id",
+    "query_sha256",
+    "compiler",
+    "ir",
+    "tasks",
+    "dependency_graph",
+    "topological_order",
+    "parallel_groups",
+    "compiled_prompts",
+    "capability_requirements",
+    "resource_estimates",
+    "validation",
+    "semantic_evaluation",
+    "optimization_records",
+    "unresolved_assumptions",
+    "provenance",
+    "baseline_prompt",
+    "integration",
+    "integrity"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/compiled-query.schema.json",
+  "title": "CompiledQueryObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "compiled_id": {
+      "type": "string",
+      "pattern": "^prm-[0-9]{3,}$"
+    },
+    "task_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+    },
+    "model_profile": {
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "xml_tagged",
+        "markdown_sections"
+      ]
+    },
+    "system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "user": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_boundary": {
+      "type": "string",
+      "pattern": "^AQC-DATA-[0-9a-f]{12}$"
+    },
+    "materialized_context_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/context_id"
+      }
+    },
+    "output_contract_mode": {
+      "enum": [
+        "provider_enforced",
+        "prompt_embedded"
+      ]
+    },
+    "token_estimate": {
+      "type": "object",
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "const": "estimated"
+        },
+        "method": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_tokens",
+        "basis",
+        "method"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "compiled_id",
+    "task_id",
+    "model_profile",
+    "format",
+    "system",
+    "user",
+    "data_boundary",
+    "materialized_context_ids",
+    "output_contract_mode",
+    "token_estimate"
+  ],
+  "additionalProperties": false
+}

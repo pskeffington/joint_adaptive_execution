@@ -72,6 +72,36 @@
       "source": "src/adaptive_harness/schemas/experience.schema.json",
       "destination": "src/adaptive_harness/schemas/experience.schema.json",
       "blob": "4e4645150472af9870c1d21761c48346566b1610"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/common.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/common.schema.json",
+      "blob": "b33f94bf2c53ce43159255b5ef33202ba6b7cc5a"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/atomic-task.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/atomic-task.schema.json",
+      "blob": "f52f8697c81e48a387611e0dfba946b33fa5ce6f"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/compiled-query.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/compiled-query.schema.json",
+      "blob": "4f2a7d79db21d32f5a65a0c6b0a10fd817574ab6"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/execution-package.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/execution-package.schema.json",
+      "blob": "7ea08c42802c22454b74a9915081eba4a661510b"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/dependency-object.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/dependency-object.schema.json",
+      "blob": "ccee06e4aad638fab2bf11a2c1154610af027aba"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/constraint-object.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/constraint-object.schema.json",
+      "blob": "64d0e3c767335521bd3199f92f3930ecb435174e"
     }
   ]
 }

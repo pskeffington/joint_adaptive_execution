@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/dependency-object.schema.json",
+  "title": "DependencyObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "dependency_id": {
+      "type": "string",
+      "pattern": "^dep-[0-9]{3,}$"
+    },
+    "from_task_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+    },
+    "to_task_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+    },
+    "kind": {
+      "enum": [
+        "explicit_order",
+        "artifact_flow",
+        "intent_order",
+        "decomposition_order",
+        "user_edit"
+      ]
+    },
+    "evidence": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dependency_id",
+    "from_task_id",
+    "to_task_id",
+    "kind",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

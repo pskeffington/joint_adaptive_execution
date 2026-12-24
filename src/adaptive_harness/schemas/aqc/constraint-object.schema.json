@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/constraint-object.schema.json",
+  "title": "ConstraintObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "constraint_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/constraint_id"
+    },
+    "query_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "prohibition",
+        "technology",
+        "format",
+        "quantitative_limit",
+        "temporal",
+        "quality",
+        "scope",
+        "process"
+      ]
+    },
+    "polarity": {
+      "enum": [
+        "require",
+        "prohibit"
+      ]
+    },
+    "strength": {
+      "enum": [
+        "hard",
+        "soft"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "global",
+        "scoped"
+      ]
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/requirement_id"
+      }
+    },
+    "terms": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/terms"
+    },
+    "spans": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/spans"
+    },
+    "provenance": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/id_list_prov"
+    }
+  },
+  "required": [
+    "schema_version",
+    "constraint_id",
+    "query_id",
+    "text",
+    "category",
+    "polarity",
+    "strength",
+    "scope",
+    "requirement_ids",
+    "terms",
+    "spans",
+    "provenance"
+  ],
+  "additionalProperties": false
+}
