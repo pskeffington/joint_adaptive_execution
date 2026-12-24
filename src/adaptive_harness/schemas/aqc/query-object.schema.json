@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/query-object.schema.json",
+  "title": "QueryObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "query_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+    },
+    "raw_sha256": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "normalized_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_sha256": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "redactions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "char_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "provenance": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/id_list_prov"
+    }
+  },
+  "required": [
+    "schema_version",
+    "query_id",
+    "raw_sha256",
+    "normalized_text",
+    "normalized_sha256",
+    "redactions",
+    "char_count",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

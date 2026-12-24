@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/requirement-object.schema.json",
+  "title": "RequirementObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "requirement_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/requirement_id"
+    },
+    "query_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/query_id"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verb": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/category"
+    },
+    "target": {
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "required",
+        "optional"
+      ]
+    },
+    "order_marker": {
+      "enum": [
+        "none",
+        "first",
+        "sequential",
+        "after_previous",
+        "final"
+      ]
+    },
+    "terms": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/terms"
+    },
+    "entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "spans": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/spans"
+    },
+    "merged_from": {
+      "type": "array",
+      "items": {
+        "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/requirement_id"
+      }
+    },
+    "provenance": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/id_list_prov"
+    }
+  },
+  "required": [
+    "schema_version",
+    "requirement_id",
+    "query_id",
+    "text",
+    "objective",
+    "verb",
+    "category",
+    "target",
+    "priority",
+    "order_marker",
+    "terms",
+    "entity_ids",
+    "spans",
+    "merged_from",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

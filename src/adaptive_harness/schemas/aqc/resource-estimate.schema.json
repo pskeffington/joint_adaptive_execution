@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/resource-estimate.schema.json",
+  "title": "ResourceEstimateObject",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "estimate_id": {
+      "type": "string",
+      "pattern": "^est-[0-9]{3,}$"
+    },
+    "task_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/task_id"
+    },
+    "estimate": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/resource_estimate"
+    },
+    "basis": {
+      "enum": [
+        "estimated",
+        "measured",
+        "unknown"
+      ]
+    },
+    "method": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "estimate_id",
+    "task_id",
+    "estimate",
+    "basis",
+    "method"
+  ],
+  "additionalProperties": false
+}

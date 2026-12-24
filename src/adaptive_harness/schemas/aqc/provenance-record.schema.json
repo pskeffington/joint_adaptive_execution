@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aqc.local/schemas/provenance-record.schema.json",
+  "title": "ProvenanceRecord",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "provenance_id": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/provenance_id"
+    },
+    "kind": {
+      "enum": [
+        "user_input",
+        "derived",
+        "merge",
+        "split",
+        "user_edit",
+        "policy"
+      ]
+    },
+    "pass": {
+      "type": "string"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "spans": {
+      "$ref": "https://aqc.local/schemas/common.schema.json#/$defs/spans"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "provenance_id",
+    "kind",
+    "pass",
+    "source_ids",
+    "spans",
+    "note"
+  ],
+  "additionalProperties": false
+}

@@ -132,6 +132,36 @@
       "source": "src/adaptive_harness/schemas/aqc/optimization-record.schema.json",
       "destination": "src/adaptive_harness/schemas/aqc/optimization-record.schema.json",
       "blob": "d58118a75986602feace1bccadabec4eba39f710"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/provenance-record.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/provenance-record.schema.json",
+      "blob": "3bfac44744abfdce402be41fb4f0bdf8fdd6b572"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/query-object.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/query-object.schema.json",
+      "blob": "ca4317fad4db5f9ed63f754e3d733abe2f672a62"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/requirement-object.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/requirement-object.schema.json",
+      "blob": "9db7586d00192ded8e1d59cc267ca7b5864fe037"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/resource-estimate.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/resource-estimate.schema.json",
+      "blob": "3d5055909a222b17ca4494e71214787c8aebbbb3"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/aqc/validation-record.schema.json",
+      "destination": "src/adaptive_harness/schemas/aqc/validation-record.schema.json",
+      "blob": "af23539a6dfac7dbf9bdb5cb76758525ac99da52"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/harness-config.schema.json",
+      "destination": "src/adaptive_harness/schemas/harness-config.schema.json",
+      "blob": "2a0c176aa033c8cbea5112bae9a0d94d770e1fb9"
     }
   ]
 }

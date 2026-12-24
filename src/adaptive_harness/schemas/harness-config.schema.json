@@ -1,0 +1,1009 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/harness-config.schema.json",
+  "title": "HarnessConfig",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "models",
+    "arms",
+    "default_arm",
+    "objective",
+    "quality",
+    "exploration",
+    "learning",
+    "stages",
+    "gates",
+    "monitoring",
+    "feedback",
+    "recovery",
+    "scheduler",
+    "mcp",
+    "api"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "5.0.0"
+    },
+    "models": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "additionalProperties": {
+        "$ref": "#/$defs/model"
+      }
+    },
+    "arms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/arm"
+      }
+    },
+    "default_arm": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "weights",
+        "budgets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "weights": {
+          "$ref": "#/$defs/metric_weights"
+        },
+        "budgets": {
+          "$ref": "#/$defs/metric_budgets"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "default_class",
+        "classes",
+        "bound_z",
+        "ledger_cap_tasks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "default_class": {
+          "type": "string"
+        },
+        "classes": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 16,
+          "propertyNames": {
+            "pattern": "^[a-z0-9_-]{1,32}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "margin",
+              "domains",
+              "terms"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "margin": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.2
+              },
+              "domains": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "general",
+                    "scientific",
+                    "mathematical",
+                    "biomedical",
+                    "security"
+                  ]
+                }
+              },
+              "terms": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9 -]{2,63}$"
+                }
+              }
+            }
+          }
+        },
+        "bound_z": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ledger_cap_tasks": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "exploration": {
+      "type": "object",
+      "required": [
+        "start_rate",
+        "max_rate",
+        "increase_per_1000_tasks",
+        "cooldown_tasks",
+        "quality_share"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "max_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "increase_per_1000_tasks": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "cooldown_tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quality_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "learning": {
+      "type": "object",
+      "required": [
+        "discount",
+        "ridge_lambda",
+        "arm_ridge_lambda",
+        "prior_reward",
+        "prior_quality",
+        "interval_experiences",
+        "refit_interval",
+        "replay_groups",
+        "minimum_groups",
+        "capabilities",
+        "memory_shrinkage",
+        "memory_minimum",
+        "memory_signatures",
+        "training_groups"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "discount": {
+          "type": "number",
+          "maximum": 1,
+          "exclusiveMinimum": 0.9
+        },
+        "ridge_lambda": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "arm_ridge_lambda": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "prior_reward": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "prior_quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "interval_experiences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "refit_interval": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "replay_groups": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 100000
+        },
+        "minimum_groups": {
+          "type": "integer",
+          "minimum": 20
+        },
+        "capabilities": {
+          "type": "object",
+          "required": [
+            "routing",
+            "recovery",
+            "memory",
+            "tuning"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "routing": {
+              "type": "boolean"
+            },
+            "recovery": {
+              "type": "boolean"
+            },
+            "memory": {
+              "type": "boolean"
+            },
+            "tuning": {
+              "type": "boolean"
+            }
+          }
+        },
+        "memory_shrinkage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "memory_minimum": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "memory_signatures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "training_groups": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 100000
+        }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "required": [
+        "offline",
+        "shadow",
+        "canary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "offline": {
+          "type": "object",
+          "required": [
+            "max_tasks",
+            "max_tokens",
+            "max_cost_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_tasks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_cost_usd": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "required": [
+            "learning_rate",
+            "qualification_rate",
+            "monitor_rate",
+            "token_capacity",
+            "token_accrual",
+            "minimum_evidence",
+            "maximum_evidence",
+            "futility_from",
+            "futility_share"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "learning_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "qualification_rate": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "monitor_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "token_capacity": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "token_accrual": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minimum_evidence": {
+              "type": "integer",
+              "minimum": 30
+            },
+            "maximum_evidence": {
+              "type": "integer",
+              "minimum": 30
+            },
+            "futility_from": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "futility_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "canary": {
+          "type": "object",
+          "required": [
+            "share",
+            "max_tasks",
+            "minimum_evidence",
+            "maximum_evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "share": {
+              "type": "number",
+              "maximum": 0.1,
+              "exclusiveMinimum": 0
+            },
+            "max_tasks": {
+              "type": "integer",
+              "minimum": 20
+            },
+            "minimum_evidence": {
+              "type": "integer",
+              "minimum": 30
+            },
+            "maximum_evidence": {
+              "type": "integer",
+              "minimum": 30
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "alpha",
+        "min_reward_gain",
+        "latency_tolerance",
+        "cost_tolerance",
+        "error_tolerance",
+        "screen_slack",
+        "harm_alpha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "type": "number",
+          "maximum": 0.5,
+          "exclusiveMinimum": 0
+        },
+        "min_reward_gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "latency_tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "error_tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "screen_slack": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "harm_alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5
+        }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "required": [
+        "reference_tasks",
+        "slack",
+        "threshold",
+        "workload_reference",
+        "workload_window",
+        "workload_z",
+        "examination_tasks",
+        "examination_limit",
+        "confirm_z",
+        "latency_ratio",
+        "cost_ratio",
+        "expected_feedback_s",
+        "overdue_fraction",
+        "blind_limit_tasks",
+        "sentinel_rate",
+        "sentinel_token_capacity",
+        "sentinel_token_accrual",
+        "coverage_window",
+        "containment_alpha",
+        "stale_watch_rate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reference_tasks": {
+          "type": "integer",
+          "minimum": 20
+        },
+        "slack": {
+          "type": "number",
+          "minimum": 0
+        },
+        "threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "workload_reference": {
+          "type": "integer",
+          "minimum": 50
+        },
+        "workload_window": {
+          "type": "integer",
+          "minimum": 50
+        },
+        "workload_z": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "examination_tasks": {
+          "type": "integer",
+          "minimum": 30
+        },
+        "examination_limit": {
+          "type": "integer",
+          "minimum": 30
+        },
+        "confirm_z": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "latency_ratio": {
+          "type": "number",
+          "minimum": 1
+        },
+        "cost_ratio": {
+          "type": "number",
+          "minimum": 1
+        },
+        "expected_feedback_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "overdue_fraction": {
+          "type": "number",
+          "maximum": 1,
+          "exclusiveMinimum": 0
+        },
+        "blind_limit_tasks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sentinel_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "sentinel_token_capacity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sentinel_token_accrual": {
+          "type": "number",
+          "minimum": 0
+        },
+        "coverage_window": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "containment_alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5
+        },
+        "stale_watch_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "required": [
+        "max_weight",
+        "untrusted_weight",
+        "rate_limit_per_source_per_min",
+        "sources",
+        "review_queue"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "untrusted_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rate_limit_per_source_per_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sources": {
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "^[a-z0-9._-]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "trusted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "trusted": {
+                "type": "boolean"
+              },
+              "token_env": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              }
+            }
+          }
+        },
+        "review_queue": {
+          "type": "boolean"
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "required": [
+        "max_retries",
+        "prior_order"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "prior_order": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scheduler": {
+      "type": "object",
+      "required": [
+        "max_concurrency",
+        "queue_capacity",
+        "tokens_per_minute",
+        "default_timeout_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        },
+        "queue_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "tokens_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "default_timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3600
+        }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "required": [
+        "servers",
+        "tool_capabilities",
+        "max_tool_calls"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "servers": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/mcp_server"
+          }
+        },
+        "tool_capabilities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "required": [
+        "host",
+        "port",
+        "max_body_bytes",
+        "max_connections",
+        "read_timeout_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "max_body_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 33554432
+        },
+        "max_connections": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "read_timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 300
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metric_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memory_mib_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "metric_budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "latency_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tool_calls": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "memory_mib_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "arm": {
+      "type": "object",
+      "required": [
+        "arm_id",
+        "model",
+        "template",
+        "compression",
+        "temperature",
+        "max_output_tokens"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "arm_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$"
+        },
+        "model": {
+          "type": "string"
+        },
+        "template": {
+          "enum": [
+            "direct",
+            "structured",
+            "reflect"
+          ]
+        },
+        "compression": {
+          "enum": [
+            "none",
+            "light",
+            "aggressive"
+          ]
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 131072
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model",
+        "capabilities",
+        "price_in_per_mtok",
+        "price_out_per_mtok"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "openai_compatible",
+            "simulated"
+          ]
+        },
+        "profile": {
+          "enum": [
+            "generic",
+            "qwen"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "api_key_env": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "ca_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "json_schema",
+              "tool_calling",
+              "vision",
+              "long_context"
+            ]
+          }
+        },
+        "max_tokens_field": {
+          "enum": [
+            "max_tokens",
+            "max_completion_tokens"
+          ]
+        },
+        "price_in_per_mtok": {
+          "type": "number",
+          "minimum": 0
+        },
+        "price_out_per_mtok": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kv_bytes_per_token": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "connect_timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60
+        },
+        "timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3600
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "max_concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "extra_body": {
+          "type": "object"
+        },
+        "simulation": {
+          "type": "object",
+          "required": [
+            "skill",
+            "latency_ms_base",
+            "prefill_ms_per_token",
+            "tokens_per_s",
+            "error_rate"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "skill": {
+              "type": "number"
+            },
+            "latency_ms_base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "prefill_ms_per_token": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tokens_per_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "error_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "mcp_server": {
+      "type": "object",
+      "required": [
+        "name",
+        "command",
+        "allowed_tools"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$"
+        },
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allowed_tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+          }
+        },
+        "idempotent_tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "env_passthrough": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        },
+        "timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 300
+        }
+      }
+    }
+  }
+}
