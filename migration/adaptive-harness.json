@@ -382,6 +382,31 @@
       "source": "tests/fixtures/mcp_server.py",
       "destination": "tests/fixtures/mcp_server.py",
       "blob": "e5709d4bd706dd29e288802a599258aaa45f560a"
+    },
+    {
+      "source": "tests/integration/__init__.py",
+      "destination": "tests/integration/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "tests/integration/test_adapter.py",
+      "destination": "tests/integration/test_adapter.py",
+      "blob": "e32ac47807d2efa993dff1f498d7beb07eb772e0"
+    },
+    {
+      "source": "tests/integration/test_api.py",
+      "destination": "tests/integration/test_api.py",
+      "blob": "6e2722cb1217289a82cbd32f512f4e72fa9d206f"
+    },
+    {
+      "source": "tests/integration/test_aqc.py",
+      "destination": "tests/integration/test_aqc.py",
+      "blob": "e635fff4a6e57d3ab65048a22e7692f0d1aab714"
+    },
+    {
+      "source": "tests/integration/test_mcp.py",
+      "destination": "tests/integration/test_mcp.py",
+      "blob": "5329bbafa38eafd21246913c9e7bafbe8953c24e"
     }
   ]
 }
