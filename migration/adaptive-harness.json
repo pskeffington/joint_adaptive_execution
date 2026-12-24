@@ -407,6 +407,16 @@
       "source": "tests/integration/test_mcp.py",
       "destination": "tests/integration/test_mcp.py",
       "blob": "5329bbafa38eafd21246913c9e7bafbe8953c24e"
+    },
+    {
+      "source": "tests/recovery/__init__.py",
+      "destination": "tests/recovery/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "tests/recovery/test_lifecycle.py",
+      "destination": "tests/recovery/test_lifecycle.py",
+      "blob": "04c29e23c4bd226863ff21e98fb2627f0d0d5703"
     }
   ]
 }
