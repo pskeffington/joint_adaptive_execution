@@ -1,0 +1,27 @@
+{
+  "source": "pskeffington/adaptive-harness",
+  "revision": "437016c3569e9b08a9e75acfdc04d7701eb39603",
+  "status": "partial_import_unvalidated",
+  "files": [
+    {
+      "source": "LICENSE",
+      "destination": "LICENSES/adaptive-harness.txt",
+      "blob": "af3b999199b8a025bcd9a0e85f8d79d188d66a27"
+    },
+    {
+      "source": "src/adaptive_harness/__init__.py",
+      "destination": "src/adaptive_harness/__init__.py",
+      "blob": "84f193c0fa4e8909512c48e671accee80479dfb6"
+    },
+    {
+      "source": "src/adaptive_harness/linalg.py",
+      "destination": "src/adaptive_harness/linalg.py",
+      "blob": "c3c1c2b983f3cdd0de4473684a8556887fdcaf84"
+    },
+    {
+      "source": "src/adaptive_harness/reward.py",
+      "destination": "src/adaptive_harness/reward.py",
+      "blob": "7445af876b280b4a5d3a25a4b592cfe75d2c166c"
+    }
+  ]
+}
