@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-harness.local/schemas/policy.schema.json",
+  "title": "PolicySnapshot",
+  "type": "object",
+  "required": [
+    "policy_schema",
+    "version",
+    "parent_version",
+    "kind",
+    "reference_arm",
+    "fixed_arm",
+    "feature_version",
+    "dimension",
+    "quality_weight",
+    "arm_registry_sha256",
+    "objective_sha256",
+    "quality_sha256",
+    "arms",
+    "training",
+    "created_at",
+    "recovery",
+    "memory"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "policy_schema": {
+      "const": "ah-policy/4.0.0"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "parent_version": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "kind": {
+      "enum": [
+        "fixed",
+        "contextual"
+      ]
+    },
+    "reference_arm": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "fixed_arm": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 32
+    },
+    "feature_version": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256
+    },
+    "quality_weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "arm_registry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "objective_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "quality_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "arms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "reward",
+          "quality",
+          "n_eff"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "reward": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          "quality": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          "n_eff": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "training": {
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ],
+        "maxLength": 200
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "maxLength": 32
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "required": [
+        "bins",
+        "signatures"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bins": {
+          "type": "object",
+          "maxProperties": 512,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "signatures": {
+          "type": "object",
+          "maxProperties": 512,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

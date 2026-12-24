@@ -22,6 +22,26 @@
       "source": "src/adaptive_harness/reward.py",
       "destination": "src/adaptive_harness/reward.py",
       "blob": "7445af876b280b4a5d3a25a4b592cfe75d2c166c"
+    },
+    {
+      "source": "src/adaptive_harness/migrations/001_initial.sql",
+      "destination": "src/adaptive_harness/migrations/001_initial.sql",
+      "blob": "7dd8c2bfc5da1cc07b9a8d519cfa731f2a190742"
+    },
+    {
+      "source": "src/adaptive_harness/migrations/002_experience_v2.sql",
+      "destination": "src/adaptive_harness/migrations/002_experience_v2.sql",
+      "blob": "874c36703b8cd0d565c2993499ece3bb1fb62a55"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/task.schema.json",
+      "destination": "src/adaptive_harness/schemas/task.schema.json",
+      "blob": "ccce10a26c1d0a7730543de3d12b0e7a00d8ab18"
+    },
+    {
+      "source": "src/adaptive_harness/schemas/policy.schema.json",
+      "destination": "src/adaptive_harness/schemas/policy.schema.json",
+      "blob": "93179128f93bbb87e84b4d3970e6188a8af828ec"
     }
   ]
 }
