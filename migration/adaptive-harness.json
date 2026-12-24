@@ -417,6 +417,31 @@
       "source": "tests/recovery/test_lifecycle.py",
       "destination": "tests/recovery/test_lifecycle.py",
       "blob": "04c29e23c4bd226863ff21e98fb2627f0d0d5703"
+    },
+    {
+      "source": "tests/regression/__init__.py",
+      "destination": "tests/regression/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "tests/regression/test_regressions.py",
+      "destination": "tests/regression/test_regressions.py",
+      "blob": "e759a190d130b505387f2513274e2c6244bb27b7"
+    },
+    {
+      "source": "tests/regression/test_review_findings.py",
+      "destination": "tests/regression/test_review_findings.py",
+      "blob": "fa2c16aff0f0d6369bc4a2f4c1893fb1bc43b725"
+    },
+    {
+      "source": "tests/security/__init__.py",
+      "destination": "tests/security/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "tests/security/test_security.py",
+      "destination": "tests/security/test_security.py",
+      "blob": "c04b20d4259ca1b207b4276472ca5857be46e8cf"
     }
   ]
 }
