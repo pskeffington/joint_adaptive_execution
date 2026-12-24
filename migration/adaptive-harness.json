@@ -317,6 +317,41 @@
       "source": "src/adaptive_harness/verify.py",
       "destination": "src/adaptive_harness/verify.py",
       "blob": "fcc00f95bcf2e77532e2d0eddc27e4232efb1347"
+    },
+    {
+      "source": "src/adaptive_harness/compiler.py",
+      "destination": "src/adaptive_harness/compiler.py",
+      "blob": "532c22387522f48e3cff5fabffe49a189533d211"
+    },
+    {
+      "source": "src/adaptive_harness/task.py",
+      "destination": "src/adaptive_harness/task.py",
+      "blob": "4c0de4408c3a26392da5fa64d1bb29a879792e58"
+    },
+    {
+      "source": "src/adaptive_harness/model.py",
+      "destination": "src/adaptive_harness/model.py",
+      "blob": "6ff9bf32cdbfcb63264d409d96ed762fdfd073b9"
+    },
+    {
+      "source": "src/adaptive_harness/classes.py",
+      "destination": "src/adaptive_harness/classes.py",
+      "blob": "03d745146f56bd2a260d79670e8b5da665152605"
+    },
+    {
+      "source": "src/adaptive_harness/cli.py",
+      "destination": "src/adaptive_harness/cli.py",
+      "blob": "08b5929d3a77ee82c1921770cb2b1e69daca8690"
+    },
+    {
+      "source": "src/adaptive_harness/__main__.py",
+      "destination": "src/adaptive_harness/__main__.py",
+      "blob": "eb53e2f31b2f703ad32ef64b8a41faa3e7d18e08"
+    },
+    {
+      "source": "src/adaptive_harness/text.py",
+      "destination": "src/adaptive_harness/text.py",
+      "blob": "10f836c08573026808f6a205b49e8da4c37c1469"
     }
   ]
 }
